@@ -1,0 +1,81 @@
+/* ===== Printed document: A4, laid out like the YD SAP Purchase Order ===== */
+@page { size: A4; margin: 0; }
+
+.sheet {
+  width: 210mm; height: 296.5mm; box-sizing: border-box;
+  padding: 9mm 10mm 7mm 12mm;
+  background: #fff; color: #000;
+  font-family: Arial, Helvetica, sans-serif; font-size: 8pt; line-height: 1.25;
+  display: flex; flex-direction: column; overflow: hidden; position: relative;
+}
+.sheet table { border-collapse: collapse; width: 100%; }
+.sheet b { font-weight: bold; }
+.sheet-body { flex: 1; min-height: 0; overflow: hidden; }
+.sheet-foot { height: 9mm; position: relative; text-align: center; font-size: 10pt; padding-top: 3mm; box-sizing: border-box; }
+.sheet-foot .pg { position: absolute; right: 8mm; top: 3mm; font-size: 10.5pt; }
+.sheet-foot .pg b { font-weight: bold; margin-right: 3mm; }
+
+/* page-1 company header */
+.co-head { display: flex; align-items: center; gap: 5mm; padding: 0 0 1.5mm 3mm; }
+.co-logo { width: 38mm; height: 14.2mm; object-fit: contain; }
+.co-name { font-size: 17pt; font-weight: bold; letter-spacing: .3pt; margin-bottom: .6mm; }
+.co-sub { font-size: 7.3pt; font-weight: bold; }
+.co-addr { font-size: 7.3pt; }
+.co-gst { font-size: 7.3pt; font-weight: bold; }
+.doc-title { text-align: center; font-size: 13pt; font-weight: bold; color: #4a4a4a; letter-spacing: .2pt;
+  padding: 1mm 0 .8mm; border-bottom: .7pt solid #444; margin-left: 6mm; }
+
+/* continuation-page header */
+.cont-head { display: flex; align-items: center; border: .7pt solid #444; border-bottom: none; padding: 1.5mm 3mm 0; height: 17mm; box-sizing: border-box; }
+.cont-logo { width: 34mm; height: 12.7mm; object-fit: contain; }
+.cont-title { flex: 1; text-align: center; font-size: 13pt; font-weight: bold; padding-top: 4mm; }
+.cont-rule { border-top: .7pt solid #444; margin-bottom: 0; }
+
+/* address / metadata block */
+.meta { border: .7pt solid #444; }
+.meta > tbody > tr > td { border: .7pt solid #444; vertical-align: top; width: 50%; padding: 1mm 2mm 1.5mm; }
+.cap { color: #555; font-size: 8pt; border-bottom: .5pt solid #888; margin: -1mm -2mm 1mm; padding: 0 2mm .4mm; }
+.addr { font-size: 8.5pt; line-height: 1.3; min-height: 27mm; text-transform: uppercase; }
+.kv td { border: none; padding: .35mm 0; font-size: 8.5pt; vertical-align: top; }
+.kv td:first-child { font-weight: bold; width: 33mm; white-space: nowrap; }
+.kv.wide td:first-child { width: 38mm; }
+.lowbox { min-height: 20mm; }
+.shipto { border: .7pt solid #444; border-top: none; padding: 3mm 2mm 2mm; font-size: 8.5pt; line-height: 1.35; margin-bottom: 4mm; }
+.shipto .muted { color: #666; }
+
+/* item tables */
+.it { margin-bottom: 4mm; }
+.it td, .it th { border: .7pt solid #444; padding: .8mm 1mm; vertical-align: top; font-size: 7.6pt; }
+.it th { text-align: left; font-weight: bold; }
+.it .id { word-break: break-all; }
+.it .r { text-align: right; }
+.it .c { text-align: center; }
+.it .tx td { padding: .5mm 1mm; }
+.it .txl { font-weight: bold; }
+.it td.gap { border-top: none; border-bottom: none; }
+.it .sub { padding: 1.5mm 3mm 2mm; line-height: 1.4; font-size: 7.6pt; }
+.it .sub .h { font-weight: bold; }
+.it .sub .pad { display: inline-block; min-width: 25mm; }
+.it .muted { color: #777; }
+
+/* end summary */
+.sum > tbody > tr > td { vertical-align: top; border: none; padding: 0; }
+.st td, .st th { border: .7pt solid #444; padding: .6mm 1.2mm; font-size: 7.6pt; text-align: left; }
+.st th { font-weight: bold; }
+.st .r { text-align: right; }
+.st .u { width: 10mm; }
+.terms { font-size: 9pt; line-height: 1.55; padding: 2mm 0 0 .5mm; }
+.terms .notes { font-size: 8.5pt; padding-left: 0; white-space: pre-wrap; }
+.endbox { border: .7pt solid #444; padding: 1.5mm 2mm 0; margin-top: 3mm; }
+
+/* signatures */
+.sign { margin-top: 2mm; }
+.sign td { border: none; vertical-align: top; width: 25%; padding: 0 1.5mm; }
+.sign .sg { height: 14mm; display: flex; align-items: flex-end; }
+.sign .stamp { border: 1pt solid #1d4f91; color: #1d4f91; font-size: 6.6pt; line-height: 1.25; padding: .6mm 1.4mm; border-radius: 1mm; transform: rotate(-3deg); margin-bottom: 1mm; }
+.sign .sl { border-top: .7pt solid #444; padding-top: 1mm; font-weight: bold; font-size: 9pt; }
+.sign .sn { font-size: 8.5pt; padding-top: .8mm; text-transform: uppercase; }
+.sign .st2 { font-size: 7pt; color: #333; }
+
+.log td, .log th { border: .7pt solid #444; padding: .8mm 1.2mm; font-size: 7.6pt; text-align: left; vertical-align: top; }
+.secttl { font-size: 9pt; font-weight: bold; margin: 3mm 0 1mm; }
